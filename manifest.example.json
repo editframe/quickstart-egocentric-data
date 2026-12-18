@@ -1,0 +1,104 @@
+{
+  "capture_id": "tabletop-01",
+  "source_sha256": "SHA256_OF_THE_ORIGINAL_MP4",
+  "consent_ref": "CAPTURE_PERMISSION_RECORD_ID",
+  "consent_scope": "training",
+  "license": "CAPTURE_LICENSE_ID",
+  "camera": {
+    "width_px": 640,
+    "height_px": 480,
+    "intrinsics": [
+      [
+        500,
+        0,
+        320
+      ],
+      [
+        0,
+        500,
+        240
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "camera_to_reference": [
+      [
+        1,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "reference_frame": "camera"
+  },
+  "sampling": {
+    "fps": 10,
+    "min_frames": 2
+  },
+  "privacy": {
+    "reviewed": true,
+    "regions": [
+      {
+        "start_ms": 0,
+        "end_ms": 200,
+        "box": [
+          0,
+          0,
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  "sensors": {
+    "imu": {
+      "timestamps_ms": [
+        1000,
+        1100,
+        1200
+      ],
+      "values": [
+        [
+          0,
+          0,
+          9.81
+        ],
+        [
+          0,
+          0.01,
+          9.8
+        ],
+        [
+          0,
+          0.02,
+          9.8
+        ]
+      ],
+      "origin_sensor_ms": 1000,
+      "origin_video_ms": 0,
+      "rate": 1,
+      "max_skew_ms": 5
+    }
+  }
+}

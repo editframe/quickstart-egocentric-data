@@ -1,0 +1,28 @@
+{
+  "steps": {
+    "probe": { "type": "probe" },
+    "prepare": {
+      "type": "dataset",
+      "needs": ["probe"],
+      "with": { "operation": "prepare", "profile": "egocentric_v1" }
+    },
+    "quality": {
+      "type": "filter",
+      "needs": ["prepare"],
+      "when": { "path": "prepare.metadata.accepted", "op": "eq", "value": true }
+    },
+    "review": {
+      "type": "review",
+      "needs": ["quality"],
+      "with": {
+        "instructions": "Inspect the redacted preview and preparation report in this run's artifacts and step output. Verify alignment, capture permissions and privacy coverage. Reject if the episode cannot be verified.",
+        "on_expiry": "reject"
+      }
+    },
+    "deliver": {
+      "type": "dataset",
+      "needs": ["review"],
+      "with": { "operation": "deliver" }
+    }
+  }
+}
